@@ -1,0 +1,141 @@
+# Love-<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Card</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=1200&q=80") center/cover no-repeat;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+    .emoji-box { font-size: 64px; margin-bottom: 10px; }
+    h2 { margin: 8px 0 18px; font-size: 20px; color: #222; }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+    #yesBtn {
+      background: #f59e0b;
+      color: #fff;
+      padding: 12px 22px;
+      font-size: 16px;
+    }
+    #noBtn {
+      background: #e5e7eb;
+      color: #111;
+      padding: 12px 18px;
+      font-size: 16px;
+    }
+    .letter-box {
+      display: none;
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: left;
+      line-height: 1.6;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="mainCard">
+    <div class="emoji-box" id="mascot">🐼💛</div>
+    <h2 id="question">ငါနဲ့အတူ ရှိနေပေးမလား?</h2>
+    <div class="buttons" id="btnGroup">
+      <button id="yesBtn">Yes 💛</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div id="afterYes" style="display:none; margin-top:16px;">
+      <p style="font-weight:bold; color:#d97706;">Yayy! အပျော်ဆုံးပဲ ✨</p>
+      <button id="openLetterBtn" style="background:#f59e0b; color:#fff; padding:10px 16px; font-size:14px;">
+        💌 Love Letter for you
+      </button>
+    </div>
+
+    <div class="letter-box" id="letterBox">
+      <strong>To my special someone... 🌻</strong>
+      <p>ဒီစာလေးကို ဖတ်ပေးတဲ့အတွက် ကျေးဇူးအများကြီး တင်ပါတယ်။ အမြဲပျော်ရွှင်ပြီး ကျန်းမာပါစေ။</p>
+      <div style="text-align:right; font-style:italic;">With all my love 💛</div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const question = document.getElementById("question");
+    const mascot = document.getElementById("mascot");
+    const btnGroup = document.getElementById("btnGroup");
+    const afterYes = document.getElementById("afterYes");
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    const letterBox = document.getElementById("letterBox");
+
+    const noMessages = [
+      { text: "မငြင်းလိုက်နဲ့တော့... 🥺", face: "🐼🥺" },
+      { text: "စဉ်းစားပေးပါဦးနော်... 🙏", face: "🐼🙏" },
+      { text: "မချက်ဆက်ပါနဲ့ကွာ ✨", face: "🐼💫" },
+      { text: "တကယ် ငြင်းမလို့လား? 😢", face: "🐼😢" },
+      { text: "Please Say YES 🫶", face: "🐼🫶" }
+    ];
+
+    let noCount = 0;
+    let yesFontSize = 16;
+    let yesPadY = 12;
+    let yesPadX = 22;
+
+    noBtn.addEventListener("click", () => {
+      const item = noMessages[noCount % noMessages.length];
+      question.textContent = item.text;
+      mascot.textContent = item.face;
+      noCount++;
+
+      yesFontSize += 4;
+      yesPadY += 3;
+      yesPadX += 6;
+      yesBtn.style.fontSize = yesFontSize + "px";
+      yesBtn.style.padding = `${yesPadY}px ${yesPadX}px`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      mascot.textContent = "🐼🧸💕";
+      question.textContent = "ပျော်လိုက်တာနော်!";
+      btnGroup.style.display = "none";
+      afterYes.style.display = "block";
+    });
+
+    openLetterBtn.addEventListener("click", () => {
+      letterBox.style.display = letterBox.style.display === "block" ? "none" : "block";
+    });
+  </script>
+</body>
+  </html>
+  
